@@ -138,7 +138,14 @@ function passwordsMatch(given: string, expected: string) {
   return timingSafeEqual(actual, wanted);
 }
 
-function prefixForHosting(body: string, extension: string) {
+function documentBase(segments: string[]) {
+  const page = !segments.length || (segments.length === 1 && segments[0] === 'index.html')
+    ? 'index.html'
+    : segments.map((segment) => encodeURIComponent(segment)).join('/');
+  return `${BASE}/${page}`;
+}
+
+function prefixForHosting(body: string, extension: string, segments: string[] = []) {
   let text = body;
   if (extension === '.html' || extension === '.js') {
     text = text
@@ -147,7 +154,7 @@ function prefixForHosting(body: string, extension: string) {
       .replaceAll("location.replace('/login?next='", "location.replace('/sentinel/login?next='");
   }
   if (extension === '.html') {
-    text = text.replace('<head>', '<head><base href="/sentinel/"><meta name="robots" content="noindex, nofollow">');
+    text = text.replace('<head>', `<head><base href="${documentBase(segments)}"><meta name="robots" content="noindex, nofollow">`);
   }
   return text;
 }
@@ -180,7 +187,7 @@ async function serveFile(request: NextRequest, segments: string[]) {
     return applyHeaders(new NextResponse(null, { headers: { 'Content-Type': contentType } }));
   }
   if (isText && (extension === '.html' || extension === '.js')) {
-    const body = prefixForHosting(await fs.readFile(file, 'utf8'), extension);
+    const body = prefixForHosting(await fs.readFile(file, 'utf8'), extension, segments);
     return textResponse(body, 200, contentType);
   }
   const bytes = await fs.readFile(file);
