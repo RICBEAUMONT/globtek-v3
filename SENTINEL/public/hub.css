@@ -73,3 +73,7 @@ body:has(#logo:target) .section-nav a[href="#logo"],body:has(#colours:target) .s
 .card-stage figcaption{font-size:13px;color:#5c6572;margin:0 0 8px}
 .card-face{width:100%;height:auto;aspect-ratio:90/50;border:1px solid var(--line);border-radius:4px;background:#fff;display:block}
 @media(max-width:950px){.card-studio{grid-template-columns:1fr}}
+.hub-page .card-action{display:inline-flex;align-items:center;min-height:40px;margin-top:18px;padding:0 14px;border:0;border-radius:4px;background:#1d48ef;color:#fff;font-size:14px;line-height:1}
+.hub-page .feature-card:hover .card-action,.hub-page .card-action:hover{background:#163dce;color:#fff}
+.hub-page .assets-feature{flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.hub-page .assets-feature .card-action,.hub-page .guide-feature .card-action{margin-top:18px}
