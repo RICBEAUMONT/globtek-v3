@@ -40,6 +40,15 @@
         ],
         "createdAt": "2026-12-03T12:25:03.579Z",
         "reason": "Same Sentinel hub type scale as the other pages. Display size is set in hub.css."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "SENTINEL/public/staff.html"
+        ],
+        "createdAt": "2026-12-03T12:31:36.670Z",
+        "reason": "Same Sentinel hub type scale as the other pages. Display size is set in hub.css."
       }
     ]
   }
