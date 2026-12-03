@@ -22,6 +22,7 @@ const MIME: Record<string, string> = {
   '.ttf': 'font/ttf',
   '.md': 'text/plain; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.pdf': 'application/pdf',
 };
 
 const HUB_PASSWORD = 'SENT2026!';

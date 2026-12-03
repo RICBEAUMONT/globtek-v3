@@ -5,3 +5,25 @@ async function personaliseHub(){try{const response=await fetch('/api/session',{c
 personaliseHub();
 
 window.addEventListener('pageshow',event=>{if(event.persisted)personaliseHub()});
+(function pageMotion(){
+  const main=document.querySelector('.hub-main');
+  if(!main||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(sessionStorage.getItem('hub-arrive')==='1'){
+    sessionStorage.removeItem('hub-arrive');
+    main.dataset.arrived='1';
+    main.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
+  }
+  document.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const link=event.target.closest('a');
+    if(!link||(link.target&&link.target!=='_self')||link.hasAttribute('download'))return;
+    let url;try{url=new URL(link.href,location.href)}catch{return}
+    if(url.origin!==location.origin||!url.pathname.startsWith('/sentinel'))return;
+    if(url.pathname===location.pathname&&url.search===location.search)return;
+    event.preventDefault();
+    sessionStorage.setItem('hub-arrive','1');
+    const leaving=main.animate([{opacity:1},{opacity:0}],{duration:120,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+    const go=()=>{location.href=link.href};
+    leaving.finished.then(go,go);
+  });
+})();

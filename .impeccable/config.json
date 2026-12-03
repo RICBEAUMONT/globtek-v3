@@ -20,6 +20,17 @@
         ],
         "createdAt": "2026-12-03T10:13:00.069Z",
         "reason": "Existing Sentinel signature studio type scale; this edit only removes the email image settings panel."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "SENTINEL/public/assets.html",
+          "SENTINEL/public/brand.html",
+          "SENTINEL/public/index.html"
+        ],
+        "createdAt": "2026-12-03T10:23:26.358Z",
+        "reason": "Cache-bust only. Sentinel display and body sizes are the existing brand scale."
       }
     ]
   }
