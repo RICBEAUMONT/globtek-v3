@@ -1,6 +1,6 @@
 const W = 1063;
 const H = 591;
-const defaults = {name:'Themba Melato', role:'CEO & Founder', phone:'+27 123 5678', email:'tnmelato@sentinel.co.za', colour:'blue'};
+const defaults = {name:'Themba Melato', role:'CEO & Founder', phone:'+27 123 5678', email:'tnmelato@sentinel.co.za', tagline:'Trusted OHS Compliance Advisors.', registration:'Reg No.01293045', colour:'blue'};
 const marks = {blue:'#1d48ef', charcoal:'#33363b'};
 const fronts = {blue:'assets/cards/blue-front.jpg', charcoal:'assets/cards/charcoal-front.jpg'};
 const $ = selector => document.querySelector(selector);
@@ -8,8 +8,10 @@ const form = $('#details');
 const back = $('#card-back');
 const front = $('#card-front');
 const ctx = back.getContext('2d');
+const frontCtx = front.getContext('2d');
 let state = {...defaults};
 let shieldImg;
+const frontImages = {};
 
 try {
   const saved = JSON.parse(localStorage.getItem('sentinel-card-v1'));
@@ -91,17 +93,34 @@ function draw() {
   };
   contact('T:', state.phone, 317);
   contact('E:', state.email, 391);
-  ctx.fillStyle = '#6d7172';
-  ctx.font = '400 23px "Akkurat Brand", Arial';
-  ctx.fillText('Trusted OHS Compliance Advisors.', 54, 536);
-  const reg = 'Reg No.01293045';
-  ctx.fillText(reg, 1010 - ctx.measureText(reg).width, 536);
-  front.src = fronts[state.colour];
+  paintFooter(ctx, '#6d7172');
+  const face = frontImages[state.colour];
+  if (face) {
+    frontCtx.drawImage(face, 0, 0, W, H);
+    frontCtx.drawImage(face, 0, 464, W, 36, 0, 512, W, 36);
+    paintFooter(frontCtx, '#ffffff');
+  }
   document.querySelectorAll('[data-colour]').forEach(button => {
     const selected = button.dataset.colour === state.colour;
     button.setAttribute('aria-pressed', selected ? 'true' : 'false');
   });
   try { localStorage.setItem('sentinel-card-v1', JSON.stringify(state)); } catch {}
+}
+
+function paintFooter(context, colour) {
+  const tagline = state.tagline.trim();
+  const reg = state.registration.trim();
+  let size = 23;
+  while (size > 14) {
+    context.font = `400 ${size}px "Akkurat Brand", Arial`;
+    const left = tagline ? context.measureText(tagline).width : 0;
+    const right = reg ? context.measureText(reg).width : 0;
+    if (left <= 620 && right <= 380 && left + right <= 900) break;
+    size -= 1;
+  }
+  context.fillStyle = colour;
+  if (tagline) context.fillText(tagline, 54, 536);
+  if (reg) context.fillText(reg, 1010 - context.measureText(reg).width, 536);
 }
 
 function fileName(side) {
@@ -139,13 +158,10 @@ $('#download-back').addEventListener('click', () => {
   saveCanvas(back, fileName('Back'));
 });
 
-$('#download-front').addEventListener('click', async () => {
-  const image = await loadImage(fronts[state.colour]);
-  const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = H;
-  canvas.getContext('2d').drawImage(image, 0, 0, W, H);
-  saveCanvas(canvas, fileName('Front'));
+$('#download-front').addEventListener('click', () => {
+  if (!frontImages[state.colour]) return;
+  draw();
+  saveCanvas(front, fileName('Front'));
 });
 
 document.addEventListener('hub:profile', event => {
@@ -158,10 +174,14 @@ document.addEventListener('hub:profile', event => {
 
 Promise.all([
   loadImage('assets/cards/shield.svg'),
+  loadImage(fronts.blue),
+  loadImage(fronts.charcoal),
   document.fonts.load('700 46px "Eudoxus Sans"'),
   document.fonts.load('400 24px "Eudoxus Sans"'),
   document.fonts.load('16px "Akkurat Brand"')
-]).then(([shield]) => {
+]).then(([shield, blueFace, charcoalFace]) => {
   shieldImg = shield;
+  frontImages.blue = blueFace;
+  frontImages.charcoal = charcoalFace;
   draw();
 }).catch(() => draw());
