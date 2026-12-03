@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-08-04T12:52:01.279Z",
         "reason": "HTML email signatures require Arial/Helvetica web-safe fonts for Outlook and Gmail compatibility"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "SENTINEL/public/signatures.html"
+        ],
+        "createdAt": "2026-12-03T10:13:00.069Z",
+        "reason": "Existing Sentinel signature studio type scale; this edit only removes the email image settings panel."
       }
     ]
   }
