@@ -1,0 +1,4 @@
+import http from 'node:http';
+import worker from '../dist/server/index.js';
+const env={HUB_PASSWORD:'local-preview-only',HUB_SESSION_SECRET:'development-session-key-for-preview-only-not-production'};
+http.createServer(async(req,res)=>{try{const origin='http://'+(req.headers.host||'127.0.0.1:4173');const chunks=[];for await(const chunk of req)chunks.push(chunk);const method=req.method||'GET';const request=new Request(origin+req.url,{method,headers:req.headers,...(!['GET','HEAD'].includes(method)?{body:Buffer.concat(chunks)}:{})});const response=await worker.fetch(request,env);res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()))}catch{res.writeHead(500);res.end('Preview error')}}).listen(Number(process.env.PORT||4173),'0.0.0.0',()=>console.log('Protected hub preview ready'));

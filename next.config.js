@@ -30,6 +30,11 @@ const nextConfig = {
       { source: '/signature', destination: '/signature/index.html' },
     ]
   },
+  outputFileTracingIncludes: {
+    '/sentinel': ['./SENTINEL/**/*'],
+    '/sentinel/*': ['./SENTINEL/**/*'],
+    '/sentinel/**': ['./SENTINEL/**/*'],
+  },
 }
 
 module.exports = nextConfig 

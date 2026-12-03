@@ -12,12 +12,13 @@ export default function LayoutWrapper({
   const pathname = usePathname();
   const isAdminPage = pathname.startsWith('/admin');
   const isStandalonePage = pathname === '/card' || pathname.startsWith('/card/');
+  const isSentinelHub = pathname === '/sentinel' || pathname.startsWith('/sentinel/');
 
   return (
     <>
-      {!isAdminPage && !isStandalonePage && <Navbar />}
+      {!isAdminPage && !isStandalonePage && !isSentinelHub && <Navbar />}
       {children}
-      {!isAdminPage && !isStandalonePage && <Footer />}
+      {!isAdminPage && !isStandalonePage && !isSentinelHub && <Footer />}
     </>
   );
 } 
