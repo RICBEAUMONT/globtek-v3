@@ -68,7 +68,7 @@ body:has(#logo:target) .section-nav a[href="#logo"],body:has(#colours:target) .s
 .card-colours button[aria-pressed="true"]{border-color:#1d48ef;background:#f4f6ff;color:#1d48ef}
 .card-actions{display:flex;flex-wrap:wrap;gap:8px}
 .card-note{margin:0;font-size:14px;line-height:1.5;color:#5c6572}
-.card-stage{display:grid;gap:18px}
+.card-stage{display:grid;gap:18px;max-width:640px}
 .card-stage figure{margin:0}
 .card-stage figcaption{font-size:13px;color:#5c6572;margin:0 0 8px}
 .card-face{width:100%;height:auto;aspect-ratio:90/50;border:1px solid var(--line);border-radius:4px;background:#fff;display:block}
