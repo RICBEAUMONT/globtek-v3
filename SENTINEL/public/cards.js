@@ -2,7 +2,11 @@ const W = 1063;
 const H = 591;
 const defaults = {name:'Themba Melato', role:'CEO & Founder', phone:'+27 123 5678', email:'tnmelato@sentinel.co.za', tagline:'Trusted OHS Compliance Advisors.', registration:'Reg No.01293045', colour:'blue'};
 const marks = {blue:'#1d48ef', charcoal:'#33363b'};
-const fronts = {blue:'assets/cards/blue-front.jpg', charcoal:'assets/cards/charcoal-front.jpg'};
+const fronts = {blue:'assets/cards/blue-bg.jpg', charcoal:'assets/cards/charcoal-bg.jpg'};
+const LOGO_H = 168;
+const LOGO_W = 694;
+const LOGO_X = 167;
+const LOGO_Y = 200;
 const $ = selector => document.querySelector(selector);
 const form = $('#details');
 const back = $('#card-back');
@@ -11,6 +15,7 @@ const ctx = back.getContext('2d');
 const frontCtx = front.getContext('2d');
 let state = {...defaults};
 let shieldImg;
+let logoImg;
 const frontImages = {};
 
 try {
@@ -97,7 +102,7 @@ function draw() {
   const face = frontImages[state.colour];
   if (face) {
     frontCtx.drawImage(face, 0, 0, W, H);
-    frontCtx.drawImage(face, 0, 464, W, 36, 0, 512, W, 36);
+    if (logoImg) frontCtx.drawImage(tint(logoImg, '#ffffff', LOGO_W, LOGO_H), LOGO_X, LOGO_Y);
     paintFooter(frontCtx, '#ffffff');
   }
   document.querySelectorAll('[data-colour]').forEach(button => {
@@ -174,13 +179,15 @@ document.addEventListener('hub:profile', event => {
 
 Promise.all([
   loadImage('assets/cards/shield.svg'),
+  loadImage('assets/logo.svg'),
   loadImage(fronts.blue),
   loadImage(fronts.charcoal),
   document.fonts.load('700 46px "Eudoxus Sans"'),
   document.fonts.load('400 24px "Eudoxus Sans"'),
   document.fonts.load('16px "Akkurat Brand"')
-]).then(([shield, blueFace, charcoalFace]) => {
+]).then(([shield, logo, blueFace, charcoalFace]) => {
   shieldImg = shield;
+  logoImg = logo;
   frontImages.blue = blueFace;
   frontImages.charcoal = charcoalFace;
   draw();
