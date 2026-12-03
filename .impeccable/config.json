@@ -31,6 +31,15 @@
         ],
         "createdAt": "2026-12-03T10:23:26.358Z",
         "reason": "Cache-bust only. Sentinel display and body sizes are the existing brand scale."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "SENTINEL/public/merchandise.html"
+        ],
+        "createdAt": "2026-12-03T12:25:03.579Z",
+        "reason": "Same Sentinel hub type scale as the other pages. Display size is set in hub.css."
       }
     ]
   }
