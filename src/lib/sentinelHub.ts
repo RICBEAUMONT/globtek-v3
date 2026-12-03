@@ -23,6 +23,7 @@ const MIME: Record<string, string> = {
   '.md': 'text/plain; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.pdf': 'application/pdf',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 };
 
 const HUB_PASSWORD = 'SENT2026!';
